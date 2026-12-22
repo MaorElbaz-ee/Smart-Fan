@@ -1,0 +1,21 @@
+# Keil build outputs (regenerated on every Build)
+obj/
+lst/
+*.o
+*.crf
+*.d
+*.axf
+*.bin
+*.hex
+*.lnp
+*.map
+*.htm
+*.i
+*.dep
+*.iex
+*.build_log.htm
+
+# Keil per-user / backup files
+*.bak
+*.uvgui.*
+*.uvopt
