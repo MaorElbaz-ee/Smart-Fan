@@ -1,18 +1,15 @@
 //
-// Smpl_PWM_DCservo_X3109 : 2-axis camera stand using two X3109 micro servo
+// Smart Fan - main file
+// NUC140 (Cortex-M0), NUC1xx-LB_002 board
 //
-// using PWM to generate 50Hz (20ms) pulse to micro Servo signal pin
-// 0.55 ~ 1.35ms high time (PWM clock resolution at 10us per count)
-
-// X Axis
-// pin1 : signal to PWM0/GPA12 (NUC140-pin65/NUC120-pin28)
-// pin2 : Vcc
-// pin3 : Gnd
-
-// Y Axis
-// pin1 : signal to PWM1/GPA13 (NUC140-pin64/NUC120-pin27)
-// pin2 : Vcc
-// pin3 : Gnd
+// A fan mounted on two servos (X/Y). In auto mode it scans the room and
+// turns on when the SR04 sees someone closer than 15 cm, speed set by the
+// TMP36 temperature. In manual mode it is controlled from the phone over
+// Bluetooth (HC-05). Send 'c' to switch between the modes.
+//
+// Servo X - PWM0 (GPA12), Servo Y - PWM1 (GPA13), 50Hz
+// DC motor - PWM2, SR04 - GPB4 trig / GPB2 echo, TMP36 - ADC, HC-05 - UART0
+//
 
 #include <stdio.h>
 #include <string.h>
